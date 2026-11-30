@@ -44,7 +44,7 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@eusend_dev/sdk": "^0.18.0"
+    "@eusend_dev/sdk": "^0.24.3"
   },
   "peerDependencies": {
     "better-auth": ">=1.6.0"
