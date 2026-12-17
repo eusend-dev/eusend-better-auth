@@ -195,7 +195,7 @@ test('a throwing onError still gets the failure logged, not lost', async () => {
 })
 
 describe('contact sync', () => {
-  const sync = { audienceId: 'aud_1' }
+  const sync = { audienceId: '5f45ab9e-8d30-4b58-a887-f0d5ad67345a' }
 
   test('an unverified signup is not synced; verifying it is', async () => {
     const auth = makeAuth({ sync })
@@ -206,7 +206,7 @@ describe('contact sync', () => {
     await auth.api.verifyEmail({ query: { token } })
     await settle()
 
-    expect(requests.filter((r) => r.path.endsWith('/contacts/batch')).map((r) => r.path)).toEqual(['/audiences/aud_1/contacts/batch'])
+    expect(requests.filter((r) => r.path.endsWith('/contacts/batch')).map((r) => r.path)).toEqual(['/audiences/5f45ab9e-8d30-4b58-a887-f0d5ad67345a/contacts/batch'])
     expect(syncs()[0]?.contacts).toEqual([{ email: 'ada@example.com', first_name: 'Ada', last_name: 'Lovelace' }])
   })
 
@@ -239,7 +239,7 @@ describe('contact sync', () => {
   })
 
   test('custom properties ride along', async () => {
-    const auth = makeAuth({ sync: { audienceId: 'aud_1', properties: (user) => ({ user_id: user.id }) } })
+    const auth = makeAuth({ sync: { audienceId: '5f45ab9e-8d30-4b58-a887-f0d5ad67345a', properties: (user) => ({ user_id: user.id }) } })
     const created = await createVerifiedUser(auth, 'grace@example.com', 'Grace')
     await settle()
 
